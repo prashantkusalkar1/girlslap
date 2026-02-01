@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Choice 😅</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .scene {
+    text-align: center;
+    position: relative;
+    color: white;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  .dialogue {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    min-height: 40px;
+  }
+
+  .characters {
+    display: flex;
+    gap: 70px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .girl, .boy {
+    font-size: 80px;
+    transition: transform 0.3s;
+  }
+
+  /* Slap animation */
+  .girl.slap {
+    animation: slapMove 0.3s;
+  }
+
+  @keyframes slapMove {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(40px); }
+    100% { transform: translateX(0); }
+  }
+
+  .boy.hit {
+    animation: hitShake 0.4s;
+  }
+
+  @keyframes hitShake {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+    100% { transform: rotate(0); }
+  }
+
+  /* Effects */
+  .effect {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 50px;
+    display: none;
+    animation: pop 0.5s ease-out;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .heartbreak {
+    font-size: 60px;
+    animation: drop 1s ease-in-out;
+  }
+
+  @keyframes drop {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(100px); opacity: 0; }
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 8px;
+  }
+
+  .yes {
+    background: #28a745;
+    color: white;
+  }
+
+  .no {
+    background: #dc3545;
+    color: white;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <h1>💘 Will You Be My Valentine?</h1>
+  <div class="dialogue" id="dialogue">He asks nervously… 😬</div>
+
+  <div class="characters">
+    <div class="girl" id="girl">👧</div>
+    <div class="boy" id="boy">🧑</div>
+  </div>
+
+  <div class="effect" id="effect"></div>
+
+  <button class="yes" onclick="sayYes()">Yes 💖</button>
+  <button class="no" onclick="sayNo()">No ❌</button>
+</div>
+
+<!-- Comic slap sound -->
+<audio id="slapSound">
+  <source src="https://www.soundjay.com/human/slap-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const girl = document.getElementById("girl");
+  const boy = document.getElementById("boy");
+  const effect = document.getElementById("effect");
+  const dialogue = document.getElementById("dialogue");
+  const slapSound = document.getElementById("slapSound");
+
+  function sayNo() {
+    dialogue.innerText = "HOW DARE YOU ASK 😤💢";
+
+    girl.classList.add("slap");
+    boy.classList.add("hit");
+
+    effect.innerText = "💥 SLAP!";
+    effect.style.display = "block";
+    slapSound.play();
+
+    setTimeout(() => {
+      effect.innerHTML = "<div class='heartbreak'>💔</div>";
+    }, 400);
+
+    setTimeout(reset, 1500);
+  }
+
+  function sayYes() {
+    dialogue.innerText = "OMG YES 😍💖";
+    effect.innerText = "🎉 DATE CONFIRMED 💕";
+    effect.style.display = "block";
+    effect.style.color = "yellow";
+
+    setTimeout(reset, 2000);
+  }
+
+  function reset() {
+    girl.classList.remove("slap");
+    boy.classList.remove("hit");
+    effect.style.display = "none";
+    dialogue.innerText = "He asks again… 😬";
+  }
+</script>
+
+</body>
+</html>
+
